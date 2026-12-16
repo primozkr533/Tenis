@@ -188,7 +188,7 @@ export function TvApp() {
         const b = lobbyPlayers[1];
         r.setCharacters([a.characterId, b?.characterId ?? a.characterId], [a.hand, b?.hand ?? 'right']);
         r.layout = { kind: 'showcase', count: b ? 2 : 1 };
-        r.showcaseShift = -1.45;
+        r.showcaseShift = 1.45; // camera looks toward +z, so +x moves the characters to the right of the screen
         st.setSource(null);
       } else {
         const ex = createExhibition({ court: room.settings.court });

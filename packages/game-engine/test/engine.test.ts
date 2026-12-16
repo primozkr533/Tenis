@@ -135,4 +135,25 @@ describe('practice mode', () => {
     expect(sim.practiceStats.total).toBeGreaterThan(10);
     expect(sim.practiceStats.good).toBeGreaterThan(sim.practiceStats.total * 0.5);
   });
+
+  it('attributes serve-points-won to the player who actually served (also when the score rotates the server)', () => {
+    for (const mode of ['arcade', 'quick'] as const) {
+      const sim = new MatchSim({
+        settings: { ...DEFAULT_SETTINGS, mode, aiDifficulty: 3, cinematics: false },
+        slots: [{ kind: 'ai', hand: 'right', characterId: 'marco' }, { kind: 'ai', hand: 'right', characterId: 'nina' }],
+        seed: 21,
+        skipIntro: true,
+      });
+      for (let i = 0; i < 20 * 60 * 30 && !sim.matchOver; i++) sim.advanceBy(1000 / 30);
+      const st = sim.getStats();
+      for (const p of st.players) {
+        expect(p.firstServePointsWon).toBeLessThanOrEqual(p.firstServesIn);
+        expect(p.secondServePointsWon).toBeLessThanOrEqual(p.secondServesIn);
+      }
+      const servePts = st.players.reduce((a, p) => a + p.firstServePointsWon + p.secondServePointsWon, 0);
+      // In tennis the server wins most points; a mis-attribution bug makes this drift towards 0 % or 100 %.
+      expect(servePts / st.pointsPlayed).toBeGreaterThan(0.3);
+      expect(servePts / st.pointsPlayed).toBeLessThan(0.95);
+    }
+  });
 });

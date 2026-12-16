@@ -44,7 +44,7 @@ export function Results({ room }: { room: PublicRoomState }) {
           )}
           <div>
             <div className="font-display text-[1.4em] font-semibold uppercase tracking-[0.4em] text-lime">{mode === 'rally' ? t('mode_rally') : t('gameSetMatch')}</div>
-            <div className="font-display text-[4.4em] font-extrabold uppercase italic leading-none">
+            <div className="font-display text-[3.8em] font-extrabold uppercase italic leading-none">
               {mode === 'rally' ? `${t('best')}: ${score?.rallyBest ?? 0}` : w !== null ? `${names[w]} ${t('wins')}` : t('matchStats')}
             </div>
             <div className="mt-[0.2em] font-display text-[2em] font-bold italic tabular text-night-300">{setLine}</div>
@@ -61,7 +61,7 @@ export function Results({ room }: { room: PublicRoomState }) {
           </div>
         </div>
 
-        <div className="mt-[2em] grid grid-cols-[1fr_auto_1fr] items-center gap-y-[0.15em] text-[1.25em]">
+        <div className="mt-[1.2em] grid grid-cols-[1fr_auto_1fr] items-center text-[1.05em]">
           <div className="pb-[0.3em] font-display text-[1.4em] font-bold uppercase italic text-p1">{names[0]}</div>
           <div className="pb-[0.3em] text-center text-[0.9em] uppercase tracking-[0.3em] text-night-300">{t('matchStats')}</div>
           <div className="pb-[0.3em] text-right font-display text-[1.4em] font-bold uppercase italic text-p2">{names[1]}</div>
@@ -72,15 +72,15 @@ export function Results({ room }: { room: PublicRoomState }) {
             const bb = r.best ? r.best(b) > r.best(a) : false;
             return (
               <div key={r.key} className="contents">
-                <div className={`border-b border-night-800 py-[0.18em] tabular ${ba ? 'font-bold text-lime' : ''}`}>{r.get(a)}</div>
-                <div className="border-b border-night-800 px-[2em] py-[0.18em] text-center text-night-300">{t(r.key)}</div>
-                <div className={`border-b border-night-800 py-[0.18em] text-right tabular ${bb ? 'font-bold text-lime' : ''}`}>{r.get(b)}</div>
+                <div className={`border-b border-night-800 py-[0.12em] tabular ${ba ? 'font-bold text-lime' : ''}`}>{r.get(a)}</div>
+                <div className="border-b border-night-800 px-[2em] py-[0.12em] text-center text-night-300">{t(r.key)}</div>
+                <div className={`border-b border-night-800 py-[0.12em] text-right tabular ${bb ? 'font-bold text-lime' : ''}`}>{r.get(b)}</div>
               </div>
             );
           })}
         </div>
 
-        <div className="mt-auto flex items-end justify-between">
+        <div className="mt-auto flex items-end justify-between pt-[0.8em]">
           <div className="text-[1.05em] text-night-300">
             <div className="font-display text-[1.1em] font-semibold uppercase tracking-[0.3em] text-chalk">{t('roomRecords')}</div>
             {t('longestRally')}: {room.records.longestRally} · {t('fastestServe')}: {kmh(room.records.fastestServeKmh)}

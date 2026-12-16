@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ROOM_CODE_ALPHABET, characterById, isValidRoomCode, type Handedness, type HostCommand, type MatchSnapshot, type PhoneFeedback, type ScoreView } from '@swing/shared';
 import { defaultProfile, keepScreenAwake, vibrate, type CalibrationProfile } from '@swing/motion-engine';
 import { persist } from '../net/socket';
@@ -280,9 +280,10 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
 
   // Lobby / setup
   const taken = room.players.filter((p) => p.id !== me.id && p.status === 'approved').map((p) => p.characterId);
+  let setupScreen: ReactNode = null;
   switch (step) {
     case 'name':
-      return (
+      setupScreen = (
         <NameStep
           initial={prof.nickname || me.nickname}
           onNext={(n) => {
@@ -292,8 +293,9 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
           }}
         />
       );
+      break;
     case 'character':
-      return (
+      setupScreen = (
         <CharacterStep
           initial={prof.characterId && !taken.includes(prof.characterId) ? prof.characterId : me.characterId}
           taken={taken}
@@ -305,8 +307,9 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
           }}
         />
       );
+      break;
     case 'hand':
-      return (
+      setupScreen = (
         <HandStep
           initial={prof.hand}
           onBack={() => setStep('character')}
@@ -318,8 +321,9 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
           }}
         />
       );
+      break;
     case 'motion':
-      return (
+      setupScreen = (
         <MotionStep
           simulated={SIMULATED}
           onMotion={async () => {
@@ -334,8 +338,9 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
           }}
         />
       );
+      break;
     case 'calibrate':
-      return (
+      setupScreen = (
         <Calibration
           motion={motion}
           hand={prof.hand}
@@ -350,8 +355,23 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
           }}
         />
       );
+      break;
     default:
       break;
+  }
+  if (setupScreen) {
+    // The host must be able to admit a second player at any time, also while still in setup.
+    const pendingReq = isHost && room.players.some((p) => p.status === 'pending');
+    return (
+      <>
+        {pendingReq && (
+          <div className="sticky top-0 z-30 bg-night-950/95 p-3">
+            <Approvals room={room} command={(cmd) => void command(cmd)} />
+          </div>
+        )}
+        {setupScreen}
+      </>
+    );
   }
 
   const c = characterById(me.characterId);

@@ -75,6 +75,8 @@ interface PendingDecision {
 
 interface PointLog {
   serveNumber: 1 | 2;
+  /** Who served this point (captured at the serve: the score may already have rotated the server when the point is committed). */
+  server: P | null;
   lastStroke: [StrokeType | null, StrokeType | null];
   lastTiming: [TimingGrade | null, TimingGrade | null];
   lastStretch: [number, number];
@@ -495,6 +497,7 @@ export class MatchSim {
     this.referee.serve(pl.idx);
     this.serveCountedIn = false;
     this.log.serveNumber = second ? 2 : 1;
+    this.log.server = pl.idx;
     const st = this.stats.players[pl.idx];
     if (second) st.secondServes++;
     else st.firstServes++;
@@ -884,7 +887,7 @@ export class MatchSim {
   private finishPoint(winner: P, reason: PointReason, res: ReturnType<TennisScore['pointWon']>): void {
     const t = this.now;
     const ps = this.stats.players;
-    const server = this.servingPlayer;
+    const server = this.log.server ?? this.servingPlayer;
     this.stats.pointsPlayed++;
     ps[winner].pointsWon++;
     const rally = this.referee.rallyLength;
@@ -945,7 +948,7 @@ export class MatchSim {
   }
 
   private freshLog(): PointLog {
-    return { serveNumber: 1, lastStroke: [null, null], lastTiming: [null, null], lastStretch: [0, 0], lastIncoming: [0, 0], netPlay: [false, false], missedReachable: [false, false] };
+    return { serveNumber: 1, server: null, lastStroke: [null, null], lastTiming: [null, null], lastStretch: [0, 0], lastIncoming: [0, 0], netPlay: [false, false], missedReachable: [false, false] };
   }
 
   // ------------------------------------------------------------------------------------------------
