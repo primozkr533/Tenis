@@ -1,0 +1,11 @@
+{
+  "name": "@swing/tennis-rules",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "build": "tsc -p tsconfig.json --noEmit", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": { "@swing/shared": "workspace:*" }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.log
+test-results
+playwright-report
+.certs
+*.pem
+apps/web/dev-dist
+.DS_Store
+recordings/
