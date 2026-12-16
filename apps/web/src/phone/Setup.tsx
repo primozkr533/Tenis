@@ -181,7 +181,7 @@ export function MotionStep({ onMotion, onTouch, simulated }: { onMotion: () => P
       <div className="flex flex-1 items-center justify-center">
         <div className="relative h-48 w-48">
           <div className="absolute inset-0 rounded-full border-2 border-night-700" />
-          <div className="absolute left-1/2 top-1/2 h-32 w-16 -translate-x-1/2 -translate-y-1/2 rounded-xl border-4 border-chalk bg-night-800" style={{ animation: 'swing-demo 1.8s ease-in-out infinite', transformOrigin: '50% 120%' }} />
+          <div className="absolute left-1/2 top-1/2 h-32 w-16 cxy rounded-xl border-4 border-chalk bg-night-800" style={{ animation: 'swing-demo 1.8s ease-in-out infinite', transformOrigin: '50% 120%' }} />
         </div>
       </div>
       {msg && <div className="bg-danger/15 p-4 text-sm text-chalk plate" data-testid="motion-error">{msg}</div>}

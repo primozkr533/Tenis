@@ -10,6 +10,8 @@ export interface ServerConfig {
   roomIdleMs: number;
   maxRooms: number;
   logLevel: string;
+  /** Per-IP limits as [tokens per second, burst]. Defaults protect a public server; tests raise them. */
+  limits?: { join: [number, number]; tv: [number, number] };
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {

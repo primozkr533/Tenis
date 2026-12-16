@@ -5,7 +5,7 @@ import { createServer, type RunningServer } from '../src/server';
 export type C = Socket<ServerToClientEvents, ClientToServerEvents>;
 
 export async function startServer(): Promise<RunningServer> {
-  return createServer({ port: 0, host: '127.0.0.1', publicUrl: 'https://swing.test', webDist: '/nonexistent', databaseUrl: null, httpsKey: null, httpsCert: null, roomIdleMs: 600_000, maxRooms: 200, logLevel: 'silent' });
+  return createServer({ port: 0, host: '127.0.0.1', publicUrl: 'https://swing.test', webDist: '/nonexistent', databaseUrl: null, httpsKey: null, httpsCert: null, roomIdleMs: 600_000, maxRooms: 200, logLevel: 'silent', limits: { join: [200, 2000], tv: [200, 2000] } });
 }
 
 export function connect(url: string): Promise<C> {

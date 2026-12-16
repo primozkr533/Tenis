@@ -84,11 +84,13 @@ export function HitPopup({ grade, speed, side }: { grade: TimingGrade | 'miss'; 
   const g = GRADE_STYLE[grade];
   const left = side === 'left' ? '25%' : side === 'right' ? '75%' : '50%';
   return (
-    <div className="pop pointer-events-none absolute top-[56%] flex -translate-x-1/2 flex-col items-center" style={{ left }} data-testid="hit-popup">
+    <div className="pointer-events-none absolute top-[56%] cx" style={{ left }} data-testid="hit-popup">
+      <div className="pop flex flex-col items-center">
       <div className="font-display text-[3.2em] font-extrabold uppercase italic leading-none" style={{ color: g.color, textShadow: '0 0.08em 0.3em rgba(0,0,0,0.7)' }}>
         {t(g.key)}
       </div>
       {speed !== null && <div className="mt-[0.15em] font-display text-[1.6em] font-bold italic tabular drop-shadow">{Math.round(speed)} km/h</div>}
+      </div>
     </div>
   );
 }
@@ -96,7 +98,7 @@ export function HitPopup({ grade, speed, side }: { grade: TimingGrade | 'miss'; 
 export function CallBanner({ text, tone }: { text: string; tone: 'neutral' | 'good' | 'bad' | 'big' }) {
   const bg = tone === 'bad' ? 'bg-danger' : tone === 'big' ? 'bg-lime text-night-950' : 'bg-night-950/90';
   return (
-    <div className="banner pointer-events-none absolute left-1/2 top-[20vh] -translate-x-1/2" data-testid="call-banner">
+    <div className="banner pointer-events-none absolute left-1/2 top-[20vh] cx" data-testid="call-banner">
       <div className={`${bg} px-[1.6em] py-[0.25em] font-display ${tone === 'big' ? 'text-[4em]' : 'text-[2.6em]'} font-extrabold uppercase italic plate`}>{text}</div>
     </div>
   );
@@ -106,9 +108,11 @@ export function ServeHint({ player, split, second }: { player: 0 | 1; split: boo
   const { t } = useT();
   const left = split ? (player === 0 ? '25%' : '75%') : '50%';
   return (
-    <div className="rise pointer-events-none absolute bottom-[9vh] -translate-x-1/2 text-center" style={{ left }}>
-      <div className="font-display text-[1.9em] font-bold uppercase italic text-lime drop-shadow">{second ? t('secondServe') : t('yourServe')}</div>
-      <div className="text-[1.1em] text-chalk drop-shadow">{t('swingToServe')}</div>
+    <div className="pointer-events-none absolute bottom-[9vh] cx text-center" style={{ left }}>
+      <div className="rise">
+        <div className="font-display text-[1.9em] font-bold uppercase italic text-lime drop-shadow">{second ? t('secondServe') : t('yourServe')}</div>
+        <div className="text-[1.1em] text-chalk drop-shadow">{t('swingToServe')}</div>
+      </div>
     </div>
   );
 }

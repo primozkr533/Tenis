@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+.git
+playwright-report
+test-results
+qa-screenshots
+.env
+.env.*
+!.env.example
+*.pem
+.certs

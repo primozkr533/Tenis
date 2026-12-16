@@ -197,3 +197,15 @@ input:focus-visible {
     transform: translate(-50%, -50%) rotate(35deg);
   }
 }
+
+/* Centering helpers using plain transforms (the Tailwind `translate` property needs Chromium 104+, smart TVs
+   often run Chromium 68-94). */
+.cx {
+  transform: translateX(-50%);
+}
+.cy {
+  transform: translateY(-50%);
+}
+.cxy {
+  transform: translate(-50%, -50%);
+}

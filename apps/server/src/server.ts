@@ -59,8 +59,8 @@ export async function createServer(cfg: ServerConfig): Promise<RunningServer> {
     },
   };
   const rooms = new RoomManager(roomIO, store, { maxRooms: cfg.maxRooms, roomIdleMs: cfg.roomIdleMs });
-  const joinLimiter = new KeyedLimiter(3, 60);
-  const tvLimiter = new KeyedLimiter(1, 30);
+  const joinLimiter = new KeyedLimiter(...(cfg.limits?.join ?? [3, 60]));
+  const tvLimiter = new KeyedLimiter(...(cfg.limits?.tv ?? [1, 30]));
 
   const joinBaseFor = (s: S): string => {
     if (cfg.publicUrl) return cfg.publicUrl;

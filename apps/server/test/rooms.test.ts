@@ -1,3 +1,4 @@
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { RunningServer } from '../src/server';
 import { PhoneClient, TvClient, autoSwing, sleep, startServer, until } from './helpers';
@@ -195,8 +196,9 @@ describe('connection recovery', () => {
 });
 
 describe('isolation and load', () => {
-  it('ten TV rooms with two phones each run simultaneous matches without leaking state', async () => {
-    const N = 10;
+  it('many TV rooms with two phones each run simultaneous matches without leaking state', async () => {
+    // LOAD_ROOMS=50 pnpm test:integration runs a heavier load check.
+    const N = Number(process.env.LOAD_ROOMS ?? 10);
     const groups = await Promise.all(
       Array.from({ length: N }, async (_, i) => {
         const tv = await TvClient.create(srv.url);
@@ -212,7 +214,10 @@ describe('isolation and load', () => {
       }),
     );
     const mem0 = process.memoryUsage().rss;
+    const lag = monitorEventLoopDelay({ resolution: 10 });
+    lag.enable();
     await sleep(15_000);
+    lag.disable();
     const codes = new Set(groups.map((g) => g.tv.hello.code));
     expect(codes.size).toBe(N);
     for (const g of groups) {
@@ -230,12 +235,15 @@ describe('isolation and load', () => {
     const metrics = srv.rooms.metrics();
     expect(metrics.activeMatches).toBeGreaterThanOrEqual(N);
     const memMb = (process.memoryUsage().rss - mem0) / 1e6;
-    console.log(`[load] ${N} rooms, ${N * 2} phones, active matches ${metrics.activeMatches}, rss delta ${memMb.toFixed(1)} MB`);
+    console.log(
+      `[load] ${N} rooms, ${N * 2} phones, active matches ${metrics.activeMatches}, rss delta ${memMb.toFixed(1)} MB, ` +
+        `event-loop delay p50 ${(lag.percentile(50) / 1e6).toFixed(1)} ms p99 ${(lag.percentile(99) / 1e6).toFixed(1)} ms (includes the bot clients in the same process)`,
+    );
     for (const g of groups) {
       g.stops.forEach((s) => s());
       g.tv.s.close();
       g.a.s.close();
       g.b.s.close();
     }
-  }, 60_000);
+  }, 180_000);
 });

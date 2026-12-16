@@ -175,6 +175,7 @@ export function TvApp() {
       r.setCharacters([ms[0]!.characterId, ms[1]!.characterId], [ms[0]!.hand, ms[1]!.hand]);
       r.preset = room.settings.camera;
       r.showMarker = room.settings.showBounceMarker;
+      r.ballTrail = room.settings.ballTrail;
       r.layout = room.settings.playerMode === 'versus' && ms[1]!.kind === 'human' ? { kind: 'split' } : { kind: 'single', player: 0 };
     } else if (room.phase === 'results') {
       r.layout = { kind: 'broadcast' };
@@ -201,7 +202,7 @@ export function TvApp() {
       if (soundReady) audio.startMusic();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phaseKey, room?.settings.court, room?.settings.camera, room?.settings.playerMode, room?.settings.showBounceMarker, showcaseKey, soundReady]);
+  }, [phaseKey, room?.settings.court, room?.settings.camera, room?.settings.playerMode, room?.settings.showBounceMarker, room?.settings.ballTrail, showcaseKey, soundReady]);
 
   // Pause handling (synchronised: simulation time freezes on the server; the TV freezes its prediction).
   useEffect(() => {
@@ -262,7 +263,7 @@ export function TvApp() {
             <HitPopup key={p.id} grade={p.grade} speed={p.speed} side={split ? (p.player === 0 ? 'left' : 'right') : 'center'} />
           ))}
           {banner && <CallBanner key={banner.id} text={banner.text} tone={banner.tone} />}
-          {split && <div className="pointer-events-none absolute inset-y-0 left-1/2 w-[0.3em] -translate-x-1/2 bg-night-950" />}
+          {split && <div className="pointer-events-none absolute inset-y-0 left-1/2 w-[0.3em] cx bg-night-950" />}
           {split && (
             <>
               <SideTag side="left" slot={slots[0]} end={score.ends[0]} />
@@ -293,7 +294,7 @@ function SideTag({ side, slot, end }: { side: 'left' | 'right'; slot: SlotView; 
 function ConnectionLost() {
   const { t } = useT();
   return (
-    <div className="absolute left-1/2 top-[4vh] -translate-x-1/2 bg-danger px-[1.2em] py-[0.4em] font-display text-[1.4em] font-bold uppercase italic plate">
+    <div className="absolute left-1/2 top-[4vh] cx bg-danger px-[1.2em] py-[0.4em] font-display text-[1.4em] font-bold uppercase italic plate">
       {t('connection')} …
     </div>
   );

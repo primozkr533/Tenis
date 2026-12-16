@@ -8,6 +8,7 @@ export interface StageRenderer {
   layout: Layout;
   preset: CameraPreset;
   showMarker: boolean;
+  ballTrail: boolean;
   showcaseShift: number;
   frameMs: number;
   resize(): void;
@@ -79,6 +80,7 @@ export class CompatRenderer implements StageRenderer {
   layout: Layout = { kind: 'broadcast' };
   preset: CameraPreset = 'standard';
   showMarker = true;
+  ballTrail = true;
   showcaseShift = 0;
   frameMs = 0;
   private court = courtById('hard');

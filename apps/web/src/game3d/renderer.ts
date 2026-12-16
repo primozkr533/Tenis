@@ -113,6 +113,9 @@ export class GameRenderer {
   layout: Layout = { kind: 'broadcast' };
   preset: CameraPreset = 'standard';
   showMarker = true;
+  set ballTrail(on: boolean) {
+    this.ball.trailEnabled = on;
+  }
   private adaptive: AdaptiveResolution;
   private time = 0;
   private excitement = 0;
@@ -207,6 +210,8 @@ export class GameRenderer {
         if (e.speedKmh > 170 || e.stroke === 'smash') this.excitement = Math.min(1, this.excitement + 0.3);
       } else if (e.type === 'bounce' && this.courtId === 'clay') {
         this.burst(new THREE.Vector3(e.pos[0], 0.02, e.pos[2]), 10, '#d06a3c', 0.6);
+      } else if (e.type === 'target') {
+        this.ball.setTarget({ x: e.x, z: e.z, r: e.r });
       } else if (e.type === 'point') {
         this.excitement = Math.min(1, this.excitement + (e.rally > 6 ? 0.9 : 0.5));
       }

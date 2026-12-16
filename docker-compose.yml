@@ -1,0 +1,31 @@
+# Local production-like stack: game server (serves the web app too) + optional Postgres for match history.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      # Set PUBLIC_URL to the address phones use (e.g. https://192.168.1.20:3000 or your domain) so the QR code is right.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      DATABASE_URL: postgres://swing:swing@db:5432/swing
+      LOG_LEVEL: info
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: swing
+      POSTGRES_PASSWORD: swing
+      POSTGRES_DB: swing
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swing"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:
