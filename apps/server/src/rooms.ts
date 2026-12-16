@@ -100,6 +100,9 @@ export class Room {
       roomId: this.id, code: this.code, joinUrl: this.joinUrl, phase: this.phase, hostId: this.hostId, players,
       settings: this.settings, tvConnected: this.tvSocketId !== null, paused: this.paused, pauseReason: this.pauseReason,
       resumeAt: this.resumeAt, records: this.records, lastStats: this.lastStats, lastWinner: this.lastWinner, lastScore: this.lastScore,
+      matchSlots: this.sim
+        ? this.sim.config.slots.map((c, i) => ({ playerId: this.simSlots[i] ?? null, characterId: c.characterId, hand: c.hand, kind: c.kind }))
+        : null,
     };
   }
 

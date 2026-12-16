@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600-italic.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/700-italic.css';
+@import '@fontsource/barlow-condensed/800-italic.css';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-night-950: #040713;
+  --color-night-900: #070c22;
+  --color-night-850: #0a1130;
+  --color-night-800: #0f1a45;
+  --color-night-700: #18265e;
+  --color-night-600: #24357a;
+  --color-night-400: #6876b3;
+  --color-night-300: #9aa6d6;
+  --color-lime: #c6ff3d;
+  --color-lime-600: #9fd41f;
+  --color-p1: #3d8bff;
+  --color-p2: #ff8a2b;
+  --color-danger: #ff4f5e;
+  --color-chalk: #f4f6fb;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-night-950);
+  color: var(--color-chalk);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* Broadcast-style slanted plate */
+.plate {
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.plate-l {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+.plate-r {
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+}
+.cut {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* TV overscan-safe area: 5% horizontally, 5% vertically */
+.tv-safe {
+  position: absolute;
+  inset: 5vh 5vw;
+}
+
+/* TV typography scales with viewport height so 720p..4K look identical */
+.tv-root {
+  font-size: calc(100vh / 54);
+}
+
+.court-lines {
+  background-image:
+    linear-gradient(90deg, transparent 49.85%, rgba(198, 255, 61, 0.08) 49.85%, rgba(198, 255, 61, 0.08) 50.15%, transparent 50.15%),
+    linear-gradient(0deg, transparent 49.7%, rgba(198, 255, 61, 0.06) 49.7%, rgba(198, 255, 61, 0.06) 50.3%, transparent 50.3%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-110%) skewX(-12deg);
+  }
+  to {
+    transform: translateX(0) skewX(-12deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(0.3em);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  30% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+}
+.pop {
+  animation: pop 1300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes banner {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  15% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  85% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+}
+.banner {
+  animation: banner 2000ms cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(198, 255, 61, 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+@keyframes swing-demo {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-35deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(35deg);
+  }
+}

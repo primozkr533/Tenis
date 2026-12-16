@@ -217,6 +217,15 @@ export interface PublicRoomState {
   lastStats: MatchStats | null;
   lastWinner: 0 | 1 | null;
   lastScore: ScoreView | null;
+  /** Who occupies each simulation slot of the current / last match (null in the lobby before the first match). */
+  matchSlots: MatchSlotInfo[] | null;
+}
+
+export interface MatchSlotInfo {
+  playerId: string | null;
+  characterId: string;
+  hand: Handedness;
+  kind: 'human' | 'ai' | 'machine';
 }
 
 export interface ProfileUpdate {
