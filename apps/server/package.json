@@ -1,0 +1,32 @@
+{
+  "name": "@swing/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/index.js --packages=external --alias:@swing/shared=../../packages/shared/src/index.ts --alias:@swing/tennis-physics=../../packages/tennis-physics/src/index.ts --alias:@swing/tennis-rules=../../packages/tennis-rules/src/index.ts --alias:@swing/ai-opponent=../../packages/ai-opponent/src/index.ts --alias:@swing/game-engine=../../packages/game-engine/src/index.ts --sourcemap",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "postgres": "^4.3.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@swing/ai-opponent": "workspace:*",
+    "@swing/game-engine": "workspace:*",
+    "@swing/shared": "workspace:*",
+    "@swing/tennis-physics": "workspace:*",
+    "@swing/tennis-rules": "workspace:*",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.16"
+  }
+}

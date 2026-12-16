@@ -49,6 +49,8 @@ export interface MatchSettings {
   audio: AudioSettings;
   /** Seconds a disconnected player may take to return before the host is reassigned. */
   reconnectGraceSec: number;
+  /** TV display/processing latency compensation in ms, subtracted from swing contact times. */
+  displayLatencyMs: number;
 }
 
 export const DEFAULT_SETTINGS: MatchSettings = {
@@ -75,6 +77,7 @@ export const DEFAULT_SETTINGS: MatchSettings = {
   cinematics: true,
   audio: { master: 0.8, music: 0.5, sfx: 0.9, crowd: 0.6, commentary: 0.9, feedback: 0.8, musicEnabled: true, commentaryEnabled: true },
   reconnectGraceSec: 30,
+  displayLatencyMs: 40,
 };
 
 export const BALL_SPEED_FACTOR: Record<BallSpeed, number> = { slow: 0.86, normal: 1, fast: 1.12 };
@@ -118,6 +121,7 @@ export function sanitizeSettings(input: Partial<MatchSettings>, base: MatchSetti
   s.practiceDirection = Math.min(1, Math.max(-1, Number(s.practiceDirection) || 0));
   if (!['standard', 'high', 'close', 'beginner'].includes(s.camera)) s.camera = base.camera;
   s.reconnectGraceSec = Math.min(300, Math.max(5, Math.round(Number(s.reconnectGraceSec) || 30)));
+  s.displayLatencyMs = Math.min(250, Math.max(0, Math.round(Number(s.displayLatencyMs) || 0)));
   for (const k of ['master', 'music', 'sfx', 'crowd', 'commentary', 'feedback'] as const) {
     s.audio[k] = Math.min(1, Math.max(0, Number(s.audio[k])));
     if (Number.isNaN(s.audio[k])) s.audio[k] = base.audio[k];
