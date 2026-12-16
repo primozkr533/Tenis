@@ -48,6 +48,10 @@ export interface PlayerSnap {
   yaw: number;
   action: ActionSnap;
   hand: Handedness;
+  /** Racket preparation for an incoming ball: which side and the planned contact time (sim ms). */
+  prep: { side: 'forehand' | 'backhand' | 'overhead'; tc: number; kind: 'ground' | 'volley' | 'smash' | 'serve' } | null;
+  /** Running speed scaled 0..1 for animation blending. */
+  effort: number;
 }
 
 export interface BallSnap {
@@ -90,7 +94,7 @@ export type CallKind =
 
 export type MatchEvent =
   | { type: 'swingStart'; t: number; player: 0 | 1; contact: number }
-  | { type: 'hit'; t: number; player: 0 | 1; stroke: StrokeType; spin: SpinType; timing: TimingGrade; speedKmh: number; pos: [number, number, number]; target: [number, number]; confidence: number }
+  | { type: 'hit'; t: number; player: 0 | 1; stroke: StrokeType; spin: SpinType; timing: TimingGrade; speedKmh: number; pos: [number, number, number]; target: [number, number]; confidence: number; body?: [number, number] }
   | { type: 'whiff'; t: number; player: 0 | 1; timing: TimingGrade | 'miss' }
   | { type: 'bounce'; t: number; pos: [number, number, number]; in: boolean; side: CourtSide; speed: number }
   | { type: 'net'; t: number; pos: [number, number, number]; cord: boolean }
@@ -100,13 +104,19 @@ export type MatchEvent =
   | { type: 'point'; t: number; winner: 0 | 1; reason: PointReason; score: ScoreView; rally: number }
   | { type: 'changeEnds'; t: number }
   | { type: 'rally'; t: number; count: number }
-  | { type: 'matchEnd'; t: number; winner: 0 | 1 | null };
+  | { type: 'matchEnd'; t: number; winner: 0 | 1 | null }
+  | { type: 'ballState'; t: number; p: [number, number, number]; v: [number, number, number]; w: [number, number, number] }
+  | { type: 'target'; t: number; x: number; z: number; r: number }
+  | { type: 'practice'; t: number; good: number; total: number; result: 'good' | 'miss' | 'target' };
 
 export type PointReason =
   | 'ace' | 'winner' | 'doubleBounce' | 'out' | 'net' | 'doubleFault' | 'unreturnedServe' | 'forcedError' | 'unforcedError' | 'missedBall' | 'volleyOut';
 
 export interface MatchSnapshot {
+  /** Simulation time (ms). Simulation time stops while paused. */
   t: number;
+  /** Server wall-clock time (ms) when this snapshot was taken. */
+  st: number;
   tick: number;
   phase: MatchPhase;
   ball: BallSnap;

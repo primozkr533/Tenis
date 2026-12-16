@@ -41,6 +41,21 @@ export class RallyReferee {
     return this.isServe;
   }
 
+  clone(): RallyReferee {
+    const c = Object.assign(Object.create(RallyReferee.prototype) as RallyReferee, this);
+    (c as unknown as { ends: [CourtSide, CourtSide] }).ends = [...this.ends] as [CourtSide, CourtSide];
+    return c;
+  }
+
+  /** Start a non-serve point (practice / rally challenge feed) as if `feeder` had just hit the ball. */
+  feed(feeder: P): void {
+    this.lastHitter = feeder;
+    this.isServe = false;
+    this.bounces = 0;
+    this.netTouched = false;
+    this.shots = 0;
+  }
+
   begin(ends: [CourtSide, CourtSide], box: ServiceBox): void {
     this.ends = ends;
     this.box = box;
