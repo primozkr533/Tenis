@@ -26,7 +26,7 @@ export function Lobby({ room, motion }: { room: PublicRoomState; motion: Record<
     <div className="absolute inset-0" data-testid="tv-lobby">
       <div className="pointer-events-none absolute inset-0" style={{ background: hasPlayers ? 'linear-gradient(90deg, rgba(4,7,19,0.96) 0%, rgba(4,7,19,0.88) 42%, rgba(4,7,19,0.15) 62%, rgba(4,7,19,0) 100%)' : 'linear-gradient(90deg, rgba(4,7,19,0.95) 0%, rgba(4,7,19,0.75) 45%, rgba(4,7,19,0.1) 75%)' }} />
       <div className="tv-safe flex flex-col">
-        <Logo height={54} tagline />
+        <Logo height={Math.round(window.innerHeight / 20)} tagline />
         <div className="mt-[3.2em] flex items-start gap-[2em]">
           <div className="cut shrink-0 bg-white p-[0.7em] rise" style={{ width: '15.5em', height: '15.5em' }}>
             {qr ? <img src={qr} alt="QR code" className="h-full w-full" style={{ imageRendering: 'pixelated' }} data-testid="tv-qr" /> : null}
@@ -116,7 +116,7 @@ function PlayerRow({ slot, p, motion, single }: { slot: 0 | 1; p: PublicPlayer |
     <div className="flex h-[4.6em] items-center gap-[1em] bg-night-800/90 pr-[1.2em] plate rise" data-testid={`tv-player-${slot}`}>
       <div className="h-full w-[0.45em]" style={{ background: color }} />
       <div className="h-[4.6em] w-[4.6em] overflow-hidden">
-        <Portrait c={c} size={92} accent={slot === 0 ? '#3d8bff' : '#ff8a2b'} />
+        <Portrait c={c} size="100%" accent={slot === 0 ? '#3d8bff' : '#ff8a2b'} />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-[0.5em]">

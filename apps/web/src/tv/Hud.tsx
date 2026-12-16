@@ -39,7 +39,7 @@ export function Scoreboard({ score, slots, mode }: { score: ScoreView; slots: [S
             <div className="w-[0.4em]" style={{ background: slots[p].color }} />
             <div className="flex w-[15em] items-center gap-[0.5em] bg-night-950/90 px-[0.7em]">
               <div className="truncate font-display text-[1.5em] font-bold uppercase italic leading-none">{slots[p].name}</div>
-              <div className="ml-auto w-[1.1em]">{serving && <BallMark size={18} />}</div>
+              <div className="ml-auto w-[1.1em]">{serving && <BallMark size="1.1em" />}</div>
             </div>
             {showSets &&
               sets.slice(0, -1).map((g, si) => (
@@ -138,7 +138,7 @@ export function IntroCard({ slots, court, mode }: { slots: [SlotView, SlotView];
         {slots.map((s, i) => (
           <div key={i} className={`flex items-center gap-[0.8em] ${i === 1 ? 'flex-row-reverse text-right' : ''}`}>
             <div className="h-[5em] w-[5em] overflow-hidden" style={{ boxShadow: `0 0 0 0.2em ${s.color}` }}>
-              <Portrait c={characterById(s.characterId)} size={100} />
+              <Portrait c={characterById(s.characterId)} size="100%" />
             </div>
             <div>
               <div className="font-display text-[2.6em] font-extrabold uppercase italic leading-none">{s.name}</div>

@@ -320,7 +320,7 @@ export function buildVenue(def: CourtDef, quality: Quality): Venue {
 
   // ---- Crowd: instanced, animated in the vertex shader ----------------------------------------
   const crowdTarget = quality === 'high' ? 1 : quality === 'medium' ? 0.55 : quality === 'low' ? 0.3 : 0;
-  let crowdMat: THREE.MeshStandardMaterial | null = null;
+  let crowdMat: THREE.MeshStandardMaterial | null;
   const timeUniform = { value: 0 };
   const exciteUniform = { value: 0 };
   if (crowdTarget > 0) {

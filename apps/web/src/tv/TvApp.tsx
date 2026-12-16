@@ -76,6 +76,15 @@ export function TvApp() {
       st.renderer.onEvents(ev, netRef.current?.simNow() ?? 0);
       audio.onEvents(ev, room.settings.court, { skipPhysics: true });
       const humans = (room.matchSlots ?? []).map((s) => s.kind === 'human');
+      // Lightweight counters for automated end-to-end tests and the diagnostics overlay.
+      const w = window as unknown as { __tv?: { hits: number[]; whiffs: number[]; points: number; calls: string[] } };
+      w.__tv ??= { hits: [0, 0], whiffs: [0, 0], points: 0, calls: [] };
+      for (const e of ev) {
+        if (e.type === 'hit') w.__tv.hits[e.player]!++;
+        if (e.type === 'whiff') w.__tv.whiffs[e.player]!++;
+        if (e.type === 'point') w.__tv.points++;
+        if (e.type === 'call') w.__tv.calls.push(e.call);
+      }
       for (const e of ev) {
         if (e.type === 'hit' && humans[e.player]) {
           const p: Popup = { id: ++seq.current, player: e.player, grade: e.timing, speed: room.settings.showSpeed && e.stroke !== 'volley' ? e.speedKmh : null, at: Date.now() };

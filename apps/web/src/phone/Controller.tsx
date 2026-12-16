@@ -363,7 +363,7 @@ export function PhoneResults({ room, slot, isHost, command }: { room: PublicRoom
     }
   };
   return (
-    <div className="flex min-h-full flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]" data-testid="phone-results">
+    <div className="mx-auto flex min-h-full w-full max-w-lg flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]" data-testid="phone-results">
       <div className={`font-display text-6xl font-extrabold uppercase italic leading-none ${won ? 'text-lime' : ''}`}>{slot === null ? t('matchStats') : won ? t('victory') : t('defeat')}</div>
       <div className="mt-2 font-display text-3xl font-bold italic tabular text-night-300">{scoreLine}</div>
       {room.lastStats && slot !== null && (

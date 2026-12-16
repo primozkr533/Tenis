@@ -7,7 +7,7 @@ import { useT } from '../i18n';
 
 export function Screen({ title, sub, children, footer, step }: { title: string; sub?: ReactNode; children?: ReactNode; footer?: ReactNode; step?: [number, number] }) {
   return (
-    <div className="flex min-h-full flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]">
+    <div className="mx-auto flex min-h-full w-full max-w-lg flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]">
       {step && (
         <div className="mb-4 flex gap-1.5">
           {Array.from({ length: step[1] }, (_, i) => (
@@ -107,7 +107,7 @@ export function CharacterStep({ initial, taken, onNext, onBack }: { initial: str
               aria-label={ch.name}
               data-testid={`char-${ch.id}`}
             >
-              <Portrait c={ch} size={96} />
+              <Portrait c={ch} size="100%" />
             </button>
           );
         })}

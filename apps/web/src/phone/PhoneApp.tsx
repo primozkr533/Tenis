@@ -55,7 +55,10 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
     });
   }, []);
   const [code, setCode] = useState(isValidRoomCode(initialCode) ? initialCode : '');
-  const [step, setStep] = useState<Step>('name');
+  const [step, setStep] = useState<Step>('character');
+  // The nickname is entered before joining so the host sees who is asking. Returning phones skip it.
+  const [named, setNamed] = useState(() => !!(isValidRoomCode(initialCode) && persist.get<string>(`token:${initialCode}`) && stored.nickname));
+  const returning = useRef(named);
   const [feedback, setFeedback] = useState<FeedbackView | null>(null);
   const [score, setScore] = useState<ScoreView | null>(null);
   const [recal, setRecal] = useState(false);
@@ -91,15 +94,17 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
   // Join as soon as we know the code and a name.
   const joinedOnce = useRef(false);
   useEffect(() => {
-    if (!code || joinedOnce.current) return;
+    if (!code || !named || joinedOnce.current) return;
     joinedOnce.current = true;
     pr.join(code, prof.nickname, lang);
-  }, [code, pr, prof.nickname, lang]);
+  }, [code, named, pr, prof.nickname, lang]);
 
   // Returning player: if the server still has us as ready, skip the setup.
   useEffect(() => {
-    if (me && step === 'name' && me.ready && prof.nickname) setStep('lobby');
-  }, [me, step, prof.nickname]);
+    if (!me || !returning.current) return;
+    returning.current = false;
+    if (me.ready) setStep('lobby');
+  }, [me]);
 
   useEffect(() => {
     if (!feedback) return;
@@ -186,6 +191,17 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
   // ---------------------------------------------------------------------------------------------
   if (pr.error) return <ErrorScreen error={pr.error} onRetry={() => location.assign('/join')} />;
   if (!code) return <CodeEntry onCode={(c) => setCode(c)} />;
+  if (!named) {
+    return (
+      <NameStep
+        initial={prof.nickname}
+        onNext={(n) => {
+          saveProf({ nickname: n });
+          setNamed(true);
+        }}
+      />
+    );
+  }
   if (!room || !me) {
     return (
       <Screen title={t('joining')}>
@@ -340,7 +356,7 @@ export function PhoneApp({ code: initialCode }: { code: string }) {
 
   const c = characterById(me.characterId);
   return (
-    <div className="flex min-h-full flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))]" data-testid="phone-lobby">
+    <div className="mx-auto flex min-h-full w-full max-w-lg flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))]" data-testid="phone-lobby">
       <div className="flex items-center gap-3">
         <div className="h-16 w-16 overflow-hidden plate">
           <Portrait c={c} size={64} />

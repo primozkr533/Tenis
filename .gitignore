@@ -12,3 +12,6 @@ playwright-report
 apps/web/dev-dist
 .DS_Store
 recordings/
+qa-screenshots
+test-results
+playwright-report

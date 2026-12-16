@@ -97,7 +97,7 @@ export class AiOpponent {
     const t = this.traits;
     const r = this.rng;
     const timingErr = gauss(r) * p.timingSigma * (1 + ctx.stretch * 0.8) + (r() < p.blunder ? (r() < 0.5 ? -1 : 1) * 160 : 0);
-    let aim = 0;
+    let aim: number;
     let power = clamp(p.power + t.powerBias + (r() - 0.5) * 0.15, 0.25, 1);
     let lift = clamp(0.25 + t.topspinBias + (r() - 0.5) * 0.3, -1, 1);
     let softness = 0;

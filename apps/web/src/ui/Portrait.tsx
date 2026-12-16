@@ -5,7 +5,7 @@ import type { CharacterDef } from '@swing/shared';
  * Flat vector portrait generated from the same character definition the 3D rig uses, so phones get a
  * light-weight character picker without loading WebGL. Original stylised art, no external assets.
  */
-export function Portrait({ c, size = 120, accent }: { c: CharacterDef; size?: number; accent?: string }) {
+export function Portrait({ c, size = 120, accent }: { c: CharacterDef; size?: number | string; accent?: string }) {
   const hair = c.hair.color;
   const skin = c.skin;
   const id = `pg-${c.id}`;
@@ -38,7 +38,7 @@ export function Portrait({ c, size = 120, accent }: { c: CharacterDef; size?: nu
   };
   const shoulders = c.build === 'strong' ? 20 : c.build === 'lean' ? 26 : 23;
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-label={c.name} role="img">
+    <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: 'block' }} aria-label={c.name} role="img">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={accent ?? c.outfit.topAccent} stopOpacity="0.55" />

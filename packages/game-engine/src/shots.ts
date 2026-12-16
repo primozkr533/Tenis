@@ -104,8 +104,8 @@ export function computeShot(req: ShotRequest, surface: SurfaceParams): ShotResul
   const p = clamp(inp.power, 0, 1);
   let depth: number; // metres from the net into the opponent's court
   let speedRange: [number, number];
-  let topspin = 0;
-  let minClear = 0.3;
+  let topspin: number;
+  let minClear: number;
   let lob = false;
   switch (stroke) {
     case 'drop':

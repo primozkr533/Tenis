@@ -5,7 +5,7 @@ import { MatchSim } from '../src';
 const PERS: AiPersonality[] = ['defensive', 'aggressive', 'serveVolley', 'allCourt', 'counterpuncher'];
 
 function aiMatch(seed: number, lvl: AiDifficulty, mode: MatchSettings['mode'] = 'quick', extra: Partial<MatchSettings> = {}) {
-  const settings: MatchSettings = { ...DEFAULT_SETTINGS, mode, aiDifficulty: lvl, aiPersonality: PERS[seed % PERS.length]!, court: (['hard', 'clay', 'grass', 'night'] as const)[seed % 4], ...extra };
+  const settings: MatchSettings = { ...DEFAULT_SETTINGS, mode, aiDifficulty: lvl, aiPersonality: PERS[seed % PERS.length]!, court: (['hard', 'clay', 'grass', 'night'] as const)[seed % 4]!, ...extra };
   return new MatchSim({ settings, slots: [{ kind: 'ai', hand: seed % 3 === 0 ? 'left' : 'right', characterId: 'marco' }, { kind: 'ai', hand: 'right', characterId: 'nina' }], seed, skipIntro: true });
 }
 

@@ -179,12 +179,6 @@ importers:
         specifier: workspace:*
         version: link:../shared
 
-  packages/networking:
-    dependencies:
-      '@swing/shared':
-        specifier: workspace:*
-        version: link:../shared
-
   packages/shared: {}
 
   packages/tennis-physics:

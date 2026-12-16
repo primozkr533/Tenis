@@ -1,6 +1,6 @@
 import {
   ASSIST_PROFILE, COURT, clamp, createRng, emptyPlayerStats, inSinglesCourt, serverStance, sideOfZ, sideSign,
-  type ActionKind, type ActionSnap, type AssistLevel, type CourtSide, type Handedness, type MatchEvent, type MatchPhase,
+  type ActionKind, type ActionSnap, type AssistLevel, type Handedness, type MatchEvent, type MatchPhase,
   type MatchSettings, type MatchSnapshot, type MatchStats, type PlayerSnap, type PointReason, type StrokeType,
   type SwingInput, type TimingGrade, courtById,
 } from '@swing/shared';
@@ -582,7 +582,6 @@ export class MatchSim {
           if (grade === 'miss') this.whiff(p, s.at, 'miss', false);
           else this.executeServe(p, s.input, s.at, grade);
         } else if (p.plan && this.flying && !this.pending) {
-          const plan = p.plan;
           const dt = s.timingDt;
           const scale = ASSIST_PROFILE[p.assist].timingScale;
           const grade = gradeTiming(dt, scale);
@@ -746,7 +745,7 @@ export class MatchSim {
     for (const e of this.physEvents) {
       if (e.type === 'bounce') {
         const inCourt = inSinglesCourt(e.p.x, e.p.z);
-        if (!this.resimulating || true) {
+        {
           this.emit({ type: 'bounce', t: this.now, pos: [e.p.x, 0, e.p.z], in: inCourt, side: sideOfZ(e.p.z), speed: Math.hypot(e.vIn.x, e.vIn.y, e.vIn.z) });
         }
         if (this.ballInPlay && !this.pending) {
@@ -1058,8 +1057,8 @@ export class MatchSim {
       else target = this.recoveryTarget(p);
       if (p.kind === 'machine' && this.mode === 'practice') target = toWorld(side, 0, -0.5);
 
-      let ax = 0;
-      let az = 0;
+      let ax: number;
+      let az: number;
       if (target) {
         const dx = target.x - p.x;
         const dz = target.z - p.z;

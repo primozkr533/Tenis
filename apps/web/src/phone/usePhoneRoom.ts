@@ -39,6 +39,10 @@ export function usePhoneRoom(handlers: PhoneHandlers): PhoneRoom {
   const [joining, setJoining] = useState(false);
   const [error, setError] = useState<JoinError | null>(null);
   const [latency, setLatency] = useState(0);
+  const roomRef = useRef<PublicRoomState | null>(null);
+  const idRef = useRef<string | null>(null);
+  roomRef.current = room;
+  idRef.current = playerId;
 
   const doJoin = useCallback(() => {
     const s = sockRef.current?.socket;
@@ -74,7 +78,9 @@ export function usePhoneRoom(handlers: PhoneHandlers): PhoneRoom {
     socket.on('phone:feedback', (f) => h.current.onFeedback?.(f));
     socket.on('match:snapshot', (s) => h.current.onSnapshot?.(s));
     socket.on('room:kicked', () => {
-      setError('kicked');
+      // A request that was never approved was declined; an approved player was removed.
+      const me = roomRef.current?.players.find((p) => p.id === idRef.current);
+      setError(me?.status === 'pending' ? 'declined' : 'kicked');
       setRoom(null);
       setPlayerId(null);
       joinReq.current = null;

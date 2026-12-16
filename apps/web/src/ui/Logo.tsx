@@ -1,5 +1,5 @@
 /** Original SWING TENNIS wordmark: condensed italic type with a ball mark cutting through a swing arc. */
-export function BallMark({ size = 48 }: { size?: number }) {
+export function BallMark({ size = 48 }: { size?: number | string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
       <defs>

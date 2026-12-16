@@ -39,7 +39,7 @@ export function Results({ room }: { room: PublicRoomState }) {
         <div className="flex items-center gap-[1.6em]">
           {w !== null && (
             <div className="h-[7em] w-[7em] overflow-hidden" style={{ boxShadow: `0 0 0 0.25em ${w === 0 ? 'var(--color-p1)' : 'var(--color-p2)'}` }}>
-              <Portrait c={characterById(slots[w]!.characterId)} size={140} />
+              <Portrait c={characterById(slots[w]!.characterId)} size="100%" />
             </div>
           )}
           <div>

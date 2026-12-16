@@ -17,7 +17,7 @@ export function tvBrowser(ua = navigator.userAgent): string | null {
 
 export function detectQuality(override?: string | null): QualityInfo {
   const tv = tvBrowser();
-  let webgl = false;
+  let webgl: boolean;
   let renderer = '';
   try {
     const c = document.createElement('canvas');

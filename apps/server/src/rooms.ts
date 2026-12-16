@@ -587,7 +587,7 @@ export class RoomManager {
     for (const e of events) {
       switch (e.type) {
         case 'hit':
-          if (e.stroke !== 'serve' || true) send(e.player, { kind: e.timing === 'perfect' ? 'perfect' : 'contact', timing: e.timing, speedKmh: e.speedKmh });
+          send(e.player, { kind: e.timing === 'perfect' ? 'perfect' : 'contact', timing: e.timing, speedKmh: e.speedKmh });
           break;
         case 'whiff':
           send(e.player, { kind: 'whiff', timing: e.timing });
